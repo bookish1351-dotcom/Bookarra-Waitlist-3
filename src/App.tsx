@@ -246,10 +246,10 @@ export default function App() {
               type="button"
               onClick={handleCopyEmail}
               className="inline-flex items-center gap-1.5 font-medium hover:text-black hover:underline underline-offset-4 transition-colors cursor-pointer"
-              title="Click to copy Bookish1351@gmail.com"
+              title="Click to copy bookarra123@gmail.com"
             >
               <Mail className="w-3.5 h-3.5 text-neutral-600" />
-              <span>Bookish1351@gmail.com</span>
+              <span>bookarra123@gmail.com</span>
             </button>
           </div>
 

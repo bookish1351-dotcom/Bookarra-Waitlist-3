@@ -7,7 +7,7 @@ interface ContactModalProps {
   onCopyEmail?: () => void;
 }
 
-export const BOOKARRA_EMAIL_ADDRESS = 'Bookish1351@gmail.com';
+export const BOOKARRA_EMAIL_ADDRESS = 'bookarra123@gmail.com';
 export const BOOKISH_EMAIL_ADDRESS = BOOKARRA_EMAIL_ADDRESS;
 
 export function ContactModal({ isOpen, onClose, onCopyEmail }: ContactModalProps) {
@@ -44,7 +44,7 @@ export function ContactModal({ isOpen, onClose, onCopyEmail }: ContactModalProps
     {
       id: 'contact-email',
       name: 'Email Us',
-      detail: 'Click to copy Bookish1351@gmail.com',
+      detail: 'Click to copy bookarra123@gmail.com',
       icon: Mail,
       actionType: 'email',
       bgColor: 'bg-amber-50/70',
@@ -137,7 +137,7 @@ export function ContactModal({ isOpen, onClose, onCopyEmail }: ContactModalProps
                   type="button"
                   onClick={() => handleCopyEmail()}
                   className={`w-full group flex items-center justify-between p-3.5 sm:p-4 rounded-xl border ${item.borderColor} ${item.bgColor} hover:bg-white hover:shadow-md transition-all duration-200 cursor-pointer text-left`}
-                  title="Click to copy Bookish1351@gmail.com"
+                  title="Click to copy bookarra123@gmail.com"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
                     <div className={`w-10 h-10 rounded-lg flex items-center justify-center bg-white shadow-xs ${item.iconColor} shrink-0`}>
