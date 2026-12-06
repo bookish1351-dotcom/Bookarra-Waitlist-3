@@ -7,18 +7,21 @@ interface GoalProgressBarProps {
 }
 
 export function GoalProgressBar({
-  currentCount = 36,
+  currentCount = 46,
   goalCount = 10000,
   onOpenWaitlist,
 }: GoalProgressBarProps) {
-  const rawPercentage = (currentCount / goalCount) * 100;
+  const rawPercentage = goalCount > 0 ? (currentCount / goalCount) * 100 : 0;
+  const clampedPercentage = Math.max(0, Math.min(100, rawPercentage));
   const displayPercentage =
-    rawPercentage > 0 && rawPercentage < 1
-      ? '<1%'
-      : `${Math.min(100, Math.round(rawPercentage))}%`;
+    clampedPercentage === 0
+      ? '0%'
+      : clampedPercentage < 1
+        ? `${Number(clampedPercentage.toFixed(2))}%`
+        : `${Number(clampedPercentage.toFixed(1))}%`;
   // Give at least a subtle visible indicator if count > 0
   const barWidth =
-    currentCount > 0 ? Math.max(1, Math.min(100, rawPercentage)) : 0;
+    currentCount > 0 ? Math.max(1, clampedPercentage) : 0;
 
   return (
     <aside
