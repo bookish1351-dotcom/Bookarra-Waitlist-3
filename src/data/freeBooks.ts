@@ -5,6 +5,7 @@ export interface FreeBook {
   tagline?: string;
   synopsis: string;
   coverImage: string;
+  coverImages?: string[];
   pdfUrl: string;
   fileName: string;
   genre: string;
@@ -102,6 +103,29 @@ export const FREE_BOOKS: FreeBook[] = [
     genre: 'Mystery & YA Thriller',
     badges: ['#1 NYT Bestseller', 'Grayson & Jameson', 'Instant Download'],
     pages: '480 pages',
+    format: 'PDF',
+    featured: false,
+    status: 'available',
+  },
+  {
+    id: 'the-naturals-full-collection',
+    title: 'The Naturals: The Full Collection',
+    author: 'Jennifer Lynn Barnes',
+    tagline: 'Born smart. Born tough. Born FBI. All four novels in one edition.',
+    synopsis:
+      'Seventeen-year-old Cassie Hobbes has a natural gift for reading people—a skill that lands her in a secret FBI program for gifted teens tasked with solving cold cases. This complete single-PDF collection brings together all four novels—The Naturals, Killer Instinct, All In, and Bad Blood—plus the bonus novella Twelve.',
+    coverImage: '/assets/aistudio/the_naturals_cover_1.jpg',
+    coverImages: [
+      '/assets/aistudio/the_naturals_cover_1.jpg',
+      '/assets/aistudio/the_naturals_cover_2.jpg',
+      '/assets/aistudio/the_naturals_cover_3.jpg',
+      '/assets/aistudio/the_naturals_cover_4.jpg',
+    ],
+    pdfUrl: '/assets/aistudio/the_naturals_full_collection__1__e00b3757.pdf',
+    fileName: 'The_Naturals_Full_Collection_Jennifer_Lynn_Barnes.pdf',
+    genre: 'Mystery & YA Thriller',
+    badges: ['#1 NYT Bestseller', '4-Book Collection', 'Bonus: Twelve', 'Instant Download'],
+    pages: '1,141 pages',
     format: 'PDF',
     featured: false,
     status: 'available',

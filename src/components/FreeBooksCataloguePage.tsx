@@ -389,12 +389,26 @@ export function FreeBooksCataloguePage({
                         onClick={() => handleDownload(book)}
                         className="relative w-24 h-34 sm:w-28 sm:h-40 rounded-lg overflow-hidden shrink-0 border border-black/15 shadow-md bg-neutral-900 cursor-pointer group-hover:scale-102 transition-transform"
                       >
-                        <img
-                          src={book.coverImage}
-                          alt={book.title}
-                          className="w-full h-full object-cover"
-                          loading="lazy"
-                        />
+                        {book.coverImages && book.coverImages.length > 1 ? (
+                          <div className="grid grid-cols-2 grid-rows-2 gap-0.5 w-full h-full bg-neutral-900">
+                            {book.coverImages.slice(0, 4).map((src, idx) => (
+                              <img
+                                key={src}
+                                src={src}
+                                alt={`${book.title} — Book ${idx + 1} cover`}
+                                className="w-full h-full object-cover"
+                                loading="lazy"
+                              />
+                            ))}
+                          </div>
+                        ) : (
+                          <img
+                            src={book.coverImage}
+                            alt={book.title}
+                            className="w-full h-full object-cover"
+                            loading="lazy"
+                          />
+                        )}
                         <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
 
                         {isAvailable ? (
@@ -623,42 +637,87 @@ export function FreeBooksCataloguePage({
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex gap-5 mb-5">
-              <img
-                src={activeModalBook.coverImage}
-                alt={activeModalBook.title}
-                className="w-24 h-36 sm:w-28 sm:h-40 object-cover rounded-xl shadow-md border border-black/10 shrink-0"
-              />
-              <div className="flex flex-col justify-center">
-                <span className="text-[11px] font-mono uppercase text-neutral-500 mb-1">
-                  {activeModalBook.genre}
-                </span>
-                <h3
-                  className="font-serif-display text-2xl text-neutral-950 font-normal leading-tight"
-                  style={{ fontFamily: "'DM Serif Display', Georgia, serif" }}
-                >
-                  {activeModalBook.title}
-                </h3>
-                <span className="text-sm font-medium text-neutral-700 mb-2">
-                  by {activeModalBook.author}
-                </span>
-
-                <div className="flex items-center gap-2">
-                  <span className="text-xs px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-700 font-mono">
-                    {activeModalBook.format}
+            {activeModalBook.coverImages && activeModalBook.coverImages.length > 1 ? (
+              <>
+                <div className="flex flex-col justify-center mb-4 pr-8">
+                  <span className="text-[11px] font-mono uppercase text-neutral-500 mb-1">
+                    {activeModalBook.genre}
                   </span>
-                  {activeModalBook.status === 'available' ? (
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">
-                      Free Download
+                  <h3
+                    className="font-serif-display text-2xl text-neutral-950 font-normal leading-tight"
+                    style={{ fontFamily: "'DM Serif Display', Georgia, serif" }}
+                  >
+                    {activeModalBook.title}
+                  </h3>
+                  <span className="text-sm font-medium text-neutral-700 mb-2">
+                    by {activeModalBook.author}
+                  </span>
+
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-700 font-mono">
+                      {activeModalBook.format}
                     </span>
-                  ) : (
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-semibold">
-                      {activeModalBook.releaseDate || 'Coming Soon'}
+                    {activeModalBook.status === 'available' ? (
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">
+                        Free Download
+                      </span>
+                    ) : (
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-semibold">
+                        {activeModalBook.releaseDate || 'Coming Soon'}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-4 gap-2 mb-5">
+                  {activeModalBook.coverImages.slice(0, 4).map((src, idx) => (
+                    <img
+                      key={src}
+                      src={src}
+                      alt={`${activeModalBook.title} — Book ${idx + 1} cover`}
+                      className="aspect-[2/3] w-full object-cover rounded-lg shadow-sm border border-black/10"
+                    />
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="flex gap-5 mb-5">
+                <img
+                  src={activeModalBook.coverImage}
+                  alt={activeModalBook.title}
+                  className="w-24 h-36 sm:w-28 sm:h-40 object-cover rounded-xl shadow-md border border-black/10 shrink-0"
+                />
+                <div className="flex flex-col justify-center">
+                  <span className="text-[11px] font-mono uppercase text-neutral-500 mb-1">
+                    {activeModalBook.genre}
+                  </span>
+                  <h3
+                    className="font-serif-display text-2xl text-neutral-950 font-normal leading-tight"
+                    style={{ fontFamily: "'DM Serif Display', Georgia, serif" }}
+                  >
+                    {activeModalBook.title}
+                  </h3>
+                  <span className="text-sm font-medium text-neutral-700 mb-2">
+                    by {activeModalBook.author}
+                  </span>
+
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-700 font-mono">
+                      {activeModalBook.format}
                     </span>
-                  )}
+                    {activeModalBook.status === 'available' ? (
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">
+                        Free Download
+                      </span>
+                    ) : (
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-semibold">
+                        {activeModalBook.releaseDate || 'Coming Soon'}
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
 
             {activeModalBook.tagline && (
               <p className="italic text-xs sm:text-sm text-neutral-700 border-l-2 border-neutral-300 pl-3 mb-4">
